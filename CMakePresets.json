@@ -1,0 +1,25 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "stm32n6570_dk",
+      "displayName": "STM32N6570-DK (FSBL)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build",
+      "environment": {
+        "ZEPHYR_BASE": "${sourceDir}/../zephyr"
+      },
+      "cacheVariables": {
+        "BOARD": "stm32n6570_dk/stm32n657xx/fsbl",
+        "Python3_EXECUTABLE": "${sourceDir}/../.venv/Scripts/python.exe",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "stm32n6570_dk",
+      "configurePreset": "stm32n6570_dk"
+    }
+  ]
+}

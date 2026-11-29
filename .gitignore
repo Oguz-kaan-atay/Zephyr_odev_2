@@ -1,0 +1,6 @@
+# Derleme ciktilari
+build/
+
+# Python
+__pycache__/
+*.pyc

@@ -1,0 +1,50 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build",
+            "type": "shell",
+            "command": "cmake",
+            "args": ["--build", "--preset", "stm32n6570_dk"],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": { "kind": "build", "isDefault": true },
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "Flash",
+            "type": "shell",
+            "command": "${workspaceFolder}/../.venv/Scripts/west.exe",
+            "args": ["flash", "-d", "build"],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": "Build",
+            "problemMatcher": []
+        },
+        {
+            "label": "Debug Server",
+            "type": "shell",
+            "command": "${workspaceFolder}/../.venv/Scripts/west.exe",
+            "args": ["debugserver", "-d", "build"],
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "PATH": "${env:LOCALAPPDATA}\\stm32cube\\bundles\\stlink-gdbserver\\7.14.0+st.2\\bin;${env:PATH}"
+                }
+            },
+            "dependsOn": "Build",
+            "isBackground": true,
+            "problemMatcher": {
+                "owner": "stlink-gdbserver",
+                "pattern": { "regexp": "^__hic_eslesmez__$" },
+                "background": {
+                    "activeBegins": true,
+                    "beginsPattern": "debugserver|ST-LINK",
+                    "endsPattern": "Waiting for debugger connection|Listening"
+                }
+            }
+        }
+    ]
+}
